@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bela Rose perfumes</title>
-<meta name="claude:search" content="Site de loja de perfumes com vitrine de fragrâncias, filtros por família olfativa e público, e carrinho que envia o pedido pelo WhatsApp. Visual em rosa-pó e vinho com frascos ilustrados e tipografia elegante. Também chamado de e-commerce de perfumaria ou catálogo de perfumes.">
+<meta name="claude:search" content="Site de loja de perfumes árabes com vitrine por marca e família olfativa, selo de pronta entrega ou sob encomenda, formulário para encomendar qualquer perfume e sacola que envia o pedido pelo WhatsApp. Visual em rosa-pó e vinho com frascos ilustrados e tipografia elegante. Também chamado de e-commerce de perfumaria ou catálogo de perfumes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +61,21 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
 .add{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--wine);background:transparent;color:var(--wine);font-weight:500}
 .add:hover{background:var(--wine);color:var(--bg)}
 .empty{color:var(--soft);padding:24px 0}
+.pic{position:relative}
+.tag{position:absolute;top:10px;left:10px;font-size:13px;padding:4px 10px;border-radius:99px;font-weight:500}
+.tag.ok{background:#e6f2e3;color:#2f5a2a}.tag.enc{background:var(--wine);color:var(--bg)}
+.brandName{font-size:14px;font-weight:600;color:var(--wine)}
+.add.alt{background:var(--wine);color:var(--bg)}
+.check{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.check input{width:20px;height:20px;accent-color:var(--wine)}
+.order .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.order h2{font-size:clamp(32px,4vw,48px);margin-bottom:12px}
+#order{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#order label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+#order input{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#order input:focus-visible{outline:3px solid var(--gold)}
+#order .checkout{grid-column:1/-1;margin:0}
+@media(max-width:720px){.order .wrap,#order{grid-template-columns:1fr}}
 .sample{font-size:13px;color:var(--soft);margin-top:20px}
 
 .about{background:var(--card)}
@@ -97,14 +112,14 @@ footer .logo{color:#f9e8e2}
 <body>
 <header><div class="wrap">
   <a class="logo" href="#inicio">Bela Rose</a>
-  <nav><a href="#loja">Perfumes</a><a href="#como">Como comprar</a><a href="#contato">Contato</a></nav>
+  <nav><a href="#loja">Perfumes</a><a href="#encomenda">Encomendas</a><a href="#como">Como comprar</a><a href="#contato">Contato</a></nav>
   <button class="cartBtn" id="openCart">Sacola (<span id="count">0</span>)</button>
 </div></header>
 
 <section class="hero" id="inicio"><div class="wrap">
   <div>
-    <h1>Fragrâncias que ficam na memória</h1>
-    <p>Perfumes femininos, masculinos e compartilháveis, escolhidos a dedo e entregues na sua casa.</p>
+    <h1>Perfumes árabes que ficam na memória</h1>
+    <p>Lattafa, Armaf, Afnan, Rasasi, Al Haramain e mais. Não encontrou o seu? A gente encomenda para você.</p>
     <a class="cta" href="#loja">Ver perfumes</a>
   </div>
   <svg viewBox="0 0 560 440" role="img" aria-label="Três frascos de perfume sobre uma bancada com pétalas">
@@ -144,7 +159,7 @@ footer .logo{color:#f9e8e2}
 <section class="band"><div class="wrap perks">
   <div><b>Frete grátis</b><span>em compras acima de R$ 299</span></div>
   <div><b>Até 3x sem juros</b><span>no cartão de crédito</span></div>
-  <div><b>Amostra de presente</b><span>em todos os pedidos</span></div>
+  <div><b>Sob encomenda</b><span>trazemos o perfume que você procura</span></div>
   <div><b>Atendimento pelo WhatsApp</b><span>tire dúvidas antes de comprar</span></div>
 </div></section>
 
@@ -152,23 +167,41 @@ footer .logo{color:#f9e8e2}
   <div class="shopHead">
     <h2>Nossos perfumes</h2>
     <div class="filters" id="filters"></div>
+    <div class="filters">
+    <select id="brand" aria-label="Marca"></select>
+    <label class="check"><input type="checkbox" id="stock"> Só pronta entrega</label>
     <select id="sort" aria-label="Ordenar">
       <option value="pop">Mais vendidos</option>
       <option value="asc">Menor preço</option>
       <option value="desc">Maior preço</option>
     </select>
+    </div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="sample">Nomes, preços e descrições são exemplos para você trocar pelos seus produtos.</p>
+  <p class="sample">Preços e disponibilidade são exemplos para você ajustar.</p>
+</div></section>
+
+<section class="band order" id="encomenda"><div class="wrap">
+  <div>
+    <h2>Não achou o seu perfume?</h2>
+    <p>Diga qual fragrância você procura e a gente consulta o fornecedor. Confirmamos preço e prazo pelo WhatsApp antes de você pagar.</p>
+  </div>
+  <form id="order">
+    <label>Perfume<input id="oName" placeholder="Ex.: Lattafa Qaed Al Fursan" required></label>
+    <label>Marca<input id="oBrand" placeholder="Ex.: Lattafa"></label>
+    <label>Tamanho<input id="oMl" placeholder="Ex.: 100 ml"></label>
+    <label>Seu nome<input id="oWho" autocomplete="name"></label>
+    <a class="checkout" id="oSend" href="#" aria-disabled="true">Pedir encomenda pelo WhatsApp</a>
+  </form>
 </div></section>
 
 <section class="band about" id="como"><div class="wrap">
   <div>
     <h2>Como comprar</h2>
-    <p>Escolha seus perfumes, adicione à sacola e finalize pelo WhatsApp. A gente confirma o estoque, combina a forma de pagamento e envia o código de rastreio.</p>
+    <p>Escolha seus perfumes, adicione à sacola e finalize pelo WhatsApp. A gente confirma o estoque, combina a forma de pagamento e envia o código de rastreio. Perfumes sob encomenda têm o prazo combinado no atendimento.</p>
   </div>
   <div class="steps">
-    <div class="step"><i>1</i><div><b>Escolha</b><br>Filtre por família olfativa e adicione à sacola.</div></div>
+    <div class="step"><i>1</i><div><b>Escolha</b><br>Filtre por marca ou família e adicione à sacola, ou encomende.</div></div>
     <div class="step"><i>2</i><div><b>Envie o pedido</b><br>Um clique monta a mensagem com tudo no WhatsApp.</div></div>
     <div class="step"><i>3</i><div><b>Pague e receba</b><br>Pix ou cartão, com envio para todo o Brasil.</div></div>
   </div>
@@ -186,6 +219,7 @@ footer .logo{color:#f9e8e2}
     <h2>Sua sacola <button class="x" id="closeCart" aria-label="Fechar">×</button></h2>
     <div class="items" id="items"></div>
     <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <p class="fam" id="encNote" hidden>Itens sob encomenda: confirmamos preço e prazo pelo WhatsApp.</p>
     <a class="checkout" id="checkout" href="#" aria-disabled="true">Finalizar pelo WhatsApp</a>
   </aside>
 </div>
@@ -193,23 +227,31 @@ footer .logo{color:#f9e8e2}
 
 <script>
 {
-const WHATS = '5541999320822'; // troque pelo seu número com DDI e DDD
+const WHATS = '5541999320822'; // número com DDI 55 e DDD
+// d: true = pronta entrega, false = sob encomenda
 const P = [
-  {id:'rose',n:'Rose Velours',f:'Floral',g:'Feminino',ml:100,p:289.9,c:['#f4b6b8','#c9576c'],s:0,t:'Rosa búlgara, lichia e almíscar branco.'},
-  {id:'cedre',n:'Cèdre Noir',f:'Amadeirado',g:'Masculino',ml:100,p:319.9,c:['#8a6a55','#3b2a22'],s:2,t:'Cedro, vetiver e pimenta-preta.'},
-  {id:'agrume',n:'Agrume Solaire',f:'Cítrico',g:'Compartilhável',ml:75,p:199.9,c:['#fbe38a','#e6a531'],s:1,t:'Bergamota, laranja siciliana e neroli.'},
-  {id:'ambre',n:'Ambre Nuit',f:'Oriental',g:'Feminino',ml:100,p:349.9,c:['#e7a46b','#8f3c1f'],s:1,t:'Âmbar, baunilha de Madagascar e oud.'},
-  {id:'iris',n:'Iris Poudré',f:'Floral',g:'Feminino',ml:50,p:239.9,c:['#e8d4ef','#9c6fa8'],s:2,t:'Íris, violeta e sândalo cremoso.'},
-  {id:'marin',n:'Brise Marine',f:'Cítrico',g:'Masculino',ml:100,p:229.9,c:['#bfe3ea','#3c8aa0'],s:0,t:'Notas marinhas, limão e alecrim.'},
-  {id:'santal',n:'Santal Doux',f:'Amadeirado',g:'Compartilhável',ml:75,p:279.9,c:['#efd6b8','#a8774a'],s:0,t:'Sândalo, figo e leite de coco.'},
-  {id:'tabac',n:'Tabac Royal',f:'Oriental',g:'Masculino',ml:100,p:369.9,c:['#c48a5a','#5a2b17'],s:2,t:'Folha de tabaco, mel e couro.'}
+  {id:'khamrah',b:'Lattafa',n:'Khamrah',f:'Doce',g:'Compartilhável',ml:100,p:299.9,d:true,c:['#e9a86a','#8a3a1c'],s:0,t:'Canela, tâmara, praliné, baunilha e fava tonka.'},
+  {id:'asad',b:'Lattafa',n:'Asad',f:'Oriental',g:'Masculino',ml:100,p:249.9,d:true,c:['#5b5b5b','#151515'],s:2,t:'Pimenta-preta, abacaxi, tabaco, café e baunilha.'},
+  {id:'yara',b:'Lattafa',n:'Yara',f:'Doce',g:'Feminino',ml:100,p:249.9,d:true,c:['#f8c9d4','#d9708c'],s:1,t:'Orquídea, heliotrópio, tangerina, baunilha e almíscar.'},
+  {id:'oudglory',b:'Lattafa',n:'Badee Al Oud Oud for Glory',f:'Amadeirado',g:'Compartilhável',ml:100,p:229.9,d:true,c:['#6b4a7a','#24132c'],s:2,t:'Açafrão, oud, lavanda e patchouli.'},
+  {id:'fakhar',b:'Lattafa',n:'Fakhar Black',f:'Fresco',g:'Masculino',ml:100,p:219.9,d:false,c:['#8d8d8d','#2a2a2a'],s:0,t:'Maçã, bergamota, lavanda, fava tonka e vetiver.'},
+  {id:'mayar',b:'Lattafa',n:'Mayar',f:'Floral',g:'Feminino',ml:100,p:239.9,d:false,c:['#f6d0e3','#b75b8c'],s:1,t:'Lichia, framboesa, flores brancas e baunilha.'},
+  {id:'cdni',b:'Armaf',n:'Club de Nuit Intense Man',f:'Amadeirado',g:'Masculino',ml:105,p:279.9,d:true,c:['#4a4a4a','#0e0e0e'],s:0,t:'Limão, abacaxi, bétula defumada, almíscar e âmbar.'},
+  {id:'9pm',b:'Afnan',n:'9PM',f:'Oriental',g:'Masculino',ml:100,p:259.9,d:true,c:['#3b3b55','#0f0f1d'],s:0,t:'Maçã, canela, lavanda, baunilha e fava tonka.'},
+  {id:'hawas',b:'Rasasi',n:'Hawas for Him',f:'Fresco',g:'Masculino',ml:100,p:329.9,d:false,c:['#a9d6e6','#2f6f8c'],s:2,t:'Maçã, bergamota, canela, notas aquáticas e âmbar gris.'},
+  {id:'amberoud',b:'Al Haramain',n:'Amber Oud Gold Edition',f:'Doce',g:'Compartilhável',ml:120,p:389.9,d:false,c:['#f3d58f','#b8862f'],s:1,t:'Bergamota, melão, abacaxi, âmbar, baunilha e almíscar.'},
+  {id:'abiyedh',b:'Lattafa',n:'Ana Abiyedh',f:'Fresco',g:'Compartilhável',ml:60,p:179.9,d:true,c:['#f4f1ea','#c9c2b3'],s:1,t:'Almíscar branco limpo, leve e talcado.'},
+  {id:'liquidbrun',b:'French Avenue',n:'Liquid Brun',f:'Doce',g:'Compartilhável',ml:100,p:299.9,d:false,c:['#c0814f','#5a2b17'],s:0,t:'Canela, cardamomo, baunilha bourbon e praliné.'}
 ];
-const F = ['Todos','Floral','Amadeirado','Cítrico','Oriental'];
+const F = ['Todos','Doce','Oriental','Amadeirado','Fresco','Floral'];
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const $ = i => document.getElementById(i);
+const byId = id => P.find(p=>p.id===id);
 let fam = 'Todos', cart = {};
 try { cart = JSON.parse(localStorage.getItem('sacola') || '{}') } catch(e) {}
 const save = () => { try { localStorage.setItem('sacola', JSON.stringify(cart)) } catch(e) {} };
+
+$('brand').innerHTML = '<option value="">Todas as marcas</option>' + [...new Set(P.map(x=>x.b))].sort().map(b=>`<option>${b}</option>`).join('');
 
 function bottle(x){
   const [a,b] = x.c, g = 'b'+x.id+Math.random().toString(36).slice(2,6);
@@ -227,48 +269,70 @@ function renderFilters(){
   $('filters').innerHTML = F.map(f=>`<button class="chip" data-f="${f}" aria-pressed="${f===fam}">${f}</button>`).join('');
 }
 function renderGrid(){
-  let list = P.filter(x => fam==='Todos' || x.f===fam);
+  const br = $('brand').value, st = $('stock').checked;
+  let list = P.filter(x => (fam==='Todos' || x.f===fam) && (!br || x.b===br) && (!st || x.d));
   const s = $('sort').value;
   if (s==='asc') list = [...list].sort((a,b)=>a.p-b.p);
   if (s==='desc') list = [...list].sort((a,b)=>b.p-a.p);
   $('grid').innerHTML = list.length ? list.map(x=>`
     <article class="card">
-      <div class="pic" style="background:${x.c[0]}33">${bottle(x)}</div>
-      <span class="fam">${x.f} · ${x.g} · ${x.ml} ml</span>
+      <div class="pic" style="background:${x.c[0]}33">${bottle(x)}<span class="tag ${x.d?'ok':'enc'}">${x.d?'Pronta entrega':'Sob encomenda'}</span></div>
+      <span class="brandName">${x.b}</span>
       <h3>${x.n}</h3>
+      <span class="fam">${x.f} · ${x.g} · ${x.ml} ml</span>
       <p class="notes">${x.t}</p>
-      <div class="buy"><span class="price">${brl(x.p)}</span><button class="add" data-add="${x.id}">Adicionar</button></div>
-    </article>`).join('') : '<p class="empty">Nenhum perfume nessa família.</p>';
+      <div class="buy"><span class="price">${brl(x.p)}</span><button class="add ${x.d?'':'alt'}" data-add="${x.id}">${x.d?'Adicionar':'Encomendar'}</button></div>
+    </article>`).join('') : '<p class="empty">Nenhum perfume com esses filtros. Peça por encomenda logo abaixo.</p>';
 }
+function line(id){const x=byId(id);return `• ${cart[id]}x ${x.b} ${x.n} (${x.ml} ml) – ${brl(x.p*cart[id])}`}
 function renderCart(){
-  const ids = Object.keys(cart).filter(id => P.some(p=>p.id===id));
+  const ids = Object.keys(cart).filter(byId);
   const n = ids.reduce((s,id)=>s+cart[id],0);
-  const tot = ids.reduce((s,id)=>s+cart[id]*P.find(p=>p.id===id).p,0);
+  const tot = ids.reduce((s,id)=>s+cart[id]*byId(id).p,0);
   $('count').textContent = n;
   $('total').textContent = brl(tot);
-  $('items').innerHTML = ids.length ? ids.map(id=>{const x=P.find(p=>p.id===id);return `
-    <div class="item">${bottle(x)}<div><b>${x.n}</b><br><span class="fam">${brl(x.p)}</span></div>
+  $('items').innerHTML = ids.length ? ids.map(id=>{const x=byId(id);return `
+    <div class="item">${bottle(x)}<div><b>${x.n}</b><br><span class="fam">${x.b} · ${brl(x.p)}${x.d?'':' · encomenda'}</span></div>
     <div class="qty"><button data-q="${id}" data-d="-1" aria-label="Menos">−</button><span>${cart[id]}</span><button data-q="${id}" data-d="1" aria-label="Mais">+</button></div></div>`}).join('')
     : '<p class="empty">Sua sacola está vazia.</p>';
-  const msg = 'Olá! Quero fazer um pedido:\n' + ids.map(id=>{const x=P.find(p=>p.id===id);return `• ${cart[id]}x ${x.n} (${x.ml} ml) – ${brl(x.p*cart[id])}`}).join('\n') + `\nTotal: ${brl(tot)}`;
+  const ready = ids.filter(id=>byId(id).d), enc = ids.filter(id=>!byId(id).d);
+  let msg = 'Olá, Bela Rose! Quero fazer um pedido:';
+  if (ready.length) msg += '\n\nPronta entrega:\n' + ready.map(line).join('\n');
+  if (enc.length) msg += '\n\nSob encomenda:\n' + enc.map(line).join('\n');
+  msg += `\n\nTotal: ${brl(tot)}`;
+  $('encNote').hidden = !enc.length;
   const c = $('checkout');
   c.href = ids.length ? `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}` : '#';
   c.setAttribute('aria-disabled', ids.length ? 'false' : 'true');
+}
+function renderOrder(){
+  const v = k => $(k).value.trim();
+  const ok = v('oName');
+  let msg = `Olá, Bela Rose! Gostaria de encomendar um perfume:\nPerfume: ${v('oName')}`;
+  if (v('oBrand')) msg += `\nMarca: ${v('oBrand')}`;
+  if (v('oMl')) msg += `\nTamanho: ${v('oMl')}`;
+  if (v('oWho')) msg += `\nMeu nome: ${v('oWho')}`;
+  const a = $('oSend');
+  a.href = ok ? `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}` : '#';
+  a.setAttribute('aria-disabled', ok ? 'false' : 'true');
 }
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 function openCart(o){$('drawer').classList.toggle('open',o);$('drawer').setAttribute('aria-hidden',!o)}
 
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;fam=b.dataset.f;renderFilters();renderGrid()});
-$('sort').addEventListener('change',renderGrid);
-$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;cart[id]=(cart[id]||0)+1;save();renderCart();toast(P.find(p=>p.id===id).n+' na sacola')});
+for (const i of ['sort','brand','stock']) $(i).addEventListener('change',renderGrid);
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;cart[id]=(cart[id]||0)+1;save();renderCart();toast(byId(id).n+(byId(id).d?' na sacola':' adicionado como encomenda'))});
 $('items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const id=b.dataset.q;cart[id]+=+b.dataset.d;if(cart[id]<=0)delete cart[id];save();renderCart()});
+$('order').addEventListener('input',renderOrder);
+$('order').addEventListener('submit',e=>e.preventDefault());
 $('openCart').addEventListener('click',()=>openCart(true));
 $('closeCart').addEventListener('click',()=>openCart(false));
 $('shade').addEventListener('click',()=>openCart(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false)});
 
-renderFilters();renderGrid();renderCart();
+renderFilters();renderGrid();renderCart();renderOrder();
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#order input').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
