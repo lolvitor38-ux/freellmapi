@@ -52,11 +52,11 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
 .card{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .card .pic{border-radius:14px;aspect-ratio:1;display:grid;place-items:center}
-.card .pic svg{width:70%;height:85%}
+.card .pic svg{width:72%;height:80%;margin-top:8%}
 .fam{font-size:14px;color:var(--soft)}
 .card h3{font-size:26px}
 .notes{font-size:15px;color:var(--soft);flex:1}
-.buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 .price{font-size:20px;font-weight:600;color:var(--wine)}
 .add{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--wine);background:transparent;color:var(--wine);font-weight:500}
 .add:hover{background:var(--wine);color:var(--bg)}
@@ -230,18 +230,18 @@ footer .logo{color:#f9e8e2}
 const WHATS = '5541999320822'; // número com DDI 55 e DDD
 // d: true = pronta entrega, false = sob encomenda
 const P = [
-  {id:'khamrah',b:'Lattafa',n:'Khamrah',f:'Doce',g:'Compartilhável',ml:100,p:299.9,d:true,c:['#e9a86a','#8a3a1c'],s:0,t:'Canela, tâmara, praliné, baunilha e fava tonka.'},
+  {id:'khamrah',b:'Lattafa',n:'Khamrah',f:'Doce',g:'Compartilhável',ml:100,p:299.9,d:true,c:['#e9a86a','#8a3a1c'],s:3,t:'Canela, tâmara, praliné, baunilha e fava tonka.'},
   {id:'asad',b:'Lattafa',n:'Asad',f:'Oriental',g:'Masculino',ml:100,p:249.9,d:true,c:['#5b5b5b','#151515'],s:2,t:'Pimenta-preta, abacaxi, tabaco, café e baunilha.'},
-  {id:'yara',b:'Lattafa',n:'Yara',f:'Doce',g:'Feminino',ml:100,p:249.9,d:true,c:['#f8c9d4','#d9708c'],s:1,t:'Orquídea, heliotrópio, tangerina, baunilha e almíscar.'},
-  {id:'oudglory',b:'Lattafa',n:'Badee Al Oud Oud for Glory',f:'Amadeirado',g:'Compartilhável',ml:100,p:229.9,d:true,c:['#6b4a7a','#24132c'],s:2,t:'Açafrão, oud, lavanda e patchouli.'},
+  {id:'yara',b:'Lattafa',n:'Yara',f:'Doce',g:'Feminino',ml:100,p:249.9,d:true,c:['#f8c9d4','#d9708c'],s:5,t:'Orquídea, heliotrópio, tangerina, baunilha e almíscar.'},
+  {id:'oudglory',b:'Lattafa',n:'Badee Al Oud Oud for Glory',f:'Amadeirado',g:'Compartilhável',ml:100,p:229.9,d:true,c:['#6b4a7a','#24132c'],s:4,t:'Açafrão, oud, lavanda e patchouli.'},
   {id:'fakhar',b:'Lattafa',n:'Fakhar Black',f:'Fresco',g:'Masculino',ml:100,p:219.9,d:false,c:['#8d8d8d','#2a2a2a'],s:0,t:'Maçã, bergamota, lavanda, fava tonka e vetiver.'},
   {id:'mayar',b:'Lattafa',n:'Mayar',f:'Floral',g:'Feminino',ml:100,p:239.9,d:false,c:['#f6d0e3','#b75b8c'],s:1,t:'Lichia, framboesa, flores brancas e baunilha.'},
   {id:'cdni',b:'Armaf',n:'Club de Nuit Intense Man',f:'Amadeirado',g:'Masculino',ml:105,p:279.9,d:true,c:['#4a4a4a','#0e0e0e'],s:0,t:'Limão, abacaxi, bétula defumada, almíscar e âmbar.'},
-  {id:'9pm',b:'Afnan',n:'9PM',f:'Oriental',g:'Masculino',ml:100,p:259.9,d:true,c:['#3b3b55','#0f0f1d'],s:0,t:'Maçã, canela, lavanda, baunilha e fava tonka.'},
+  {id:'9pm',b:'Afnan',n:'9PM',f:'Oriental',g:'Masculino',ml:100,p:259.9,d:true,c:['#3b3b55','#0f0f1d'],s:3,t:'Maçã, canela, lavanda, baunilha e fava tonka.'},
   {id:'hawas',b:'Rasasi',n:'Hawas for Him',f:'Fresco',g:'Masculino',ml:100,p:329.9,d:false,c:['#a9d6e6','#2f6f8c'],s:2,t:'Maçã, bergamota, canela, notas aquáticas e âmbar gris.'},
   {id:'amberoud',b:'Al Haramain',n:'Amber Oud Gold Edition',f:'Doce',g:'Compartilhável',ml:120,p:389.9,d:false,c:['#f3d58f','#b8862f'],s:1,t:'Bergamota, melão, abacaxi, âmbar, baunilha e almíscar.'},
-  {id:'abiyedh',b:'Lattafa',n:'Ana Abiyedh',f:'Fresco',g:'Compartilhável',ml:60,p:179.9,d:true,c:['#f4f1ea','#c9c2b3'],s:1,t:'Almíscar branco limpo, leve e talcado.'},
-  {id:'liquidbrun',b:'French Avenue',n:'Liquid Brun',f:'Doce',g:'Compartilhável',ml:100,p:299.9,d:false,c:['#c0814f','#5a2b17'],s:0,t:'Canela, cardamomo, baunilha bourbon e praliné.'}
+  {id:'abiyedh',b:'Lattafa',n:'Ana Abiyedh',f:'Fresco',g:'Compartilhável',ml:60,p:179.9,d:true,c:['#f4f1ea','#c9c2b3'],s:5,t:'Almíscar branco limpo, leve e talcado.'},
+  {id:'liquidbrun',b:'French Avenue',n:'Liquid Brun',f:'Doce',g:'Compartilhável',ml:100,p:299.9,d:false,c:['#c0814f','#5a2b17'],s:4,t:'Canela, cardamomo, baunilha bourbon e praliné.'}
 ];
 const F = ['Todos','Doce','Oriental','Amadeirado','Fresco','Floral'];
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -253,16 +253,44 @@ const save = () => { try { localStorage.setItem('sacola', JSON.stringify(cart)) 
 
 $('brand').innerHTML = '<option value="">Todas as marcas</option>' + [...new Set(P.map(x=>x.b))].sort().map(b=>`<option>${b}</option>`).join('');
 
+const SH = [ // corpo do frasco, topo do gargalo, tipo de tampa
+  {d:'M28 40H72Q82 40 82 50V118Q82 128 72 128H28Q18 128 18 118V50Q18 40 28 40Z',top:40,cap:'cyl'},
+  {d:'M50 48A40 40 0 1 1 49.9 48Z',top:48,cap:'ball'},
+  {d:'M34 40H66L84 60V128H16V60Z',top:40,cap:'facet'},
+  {d:'M14 52H86Q90 52 90 56V124Q90 128 86 128H14Q10 128 10 124V56Q10 52 14 52Z',top:52,cap:'block'},
+  {d:'M40 36H60Q74 42 74 56V122Q74 128 68 128H32Q26 128 26 122V56Q26 42 40 36Z',top:36,cap:'tall'},
+  {d:'M50 40C80 40 86 80 86 96C86 116 70 128 50 128C30 128 14 116 14 96C14 80 20 40 50 40Z',top:40,cap:'ball'}
+];
 function bottle(x){
-  const [a,b] = x.c, g = 'b'+x.id+Math.random().toString(36).slice(2,6);
-  const grad = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
-  const cap = '<rect x="40" y="8" width="20" height="18" rx="3" fill="#c9973f"/><rect x="44" y="24" width="12" height="8" fill="#a9802f"/>';
-  const body = [
-    `<rect x="18" y="32" width="64" height="94" rx="12" fill="url(#${g})"/><rect x="25" y="40" width="8" height="78" rx="4" fill="#fff" opacity=".35"/>`,
-    `<circle cx="50" cy="82" r="42" fill="url(#${g})"/><ellipse cx="34" cy="70" rx="7" ry="16" fill="#fff" opacity=".35"/>`,
-    `<polygon points="30,32 70,32 86,52 86,126 14,126 14,52" fill="url(#${g})"/><polygon points="14,52 30,32 38,32 24,52 24,126 14,126" fill="#fff" opacity=".3"/>`
-  ][x.s];
-  return `<svg viewBox="0 0 100 130" aria-hidden="true">${grad}${cap}${body}<ellipse cx="50" cy="128" rx="34" ry="2" fill="#000" opacity=".15"/></svg>`;
+  const [a,b] = x.c, u = x.id+Math.random().toString(36).slice(2,6), S = SH[x.s], t = S.top;
+  const lvl = t + (128-t)*.2, mid = (t+128)/2;
+  const caps = {
+    cyl:`<rect x="35" y="${t-30}" width="30" height="22" rx="3" fill="url(#m${u})"/><rect x="35" y="${t-30}" width="30" height="3" rx="1.5" fill="#fff" opacity=".5"/>`,
+    tall:`<rect x="39" y="${t-40}" width="22" height="32" rx="3" fill="url(#m${u})"/><rect x="39" y="${t-40}" width="22" height="3" rx="1.5" fill="#fff" opacity=".5"/>`,
+    ball:`<circle cx="50" cy="${t-19}" r="13" fill="url(#m${u})"/><ellipse cx="45" cy="${t-24}" rx="4" ry="3" fill="#fff" opacity=".6"/>`,
+    facet:`<polygon points="38,${t-8} 62,${t-8} 66,${t-20} 58,${t-34} 42,${t-34} 34,${t-20}" fill="url(#m${u})"/><polygon points="34,${t-20} 42,${t-34} 47,${t-34} 41,${t-20} 43,${t-8} 38,${t-8}" fill="#fff" opacity=".35"/>`,
+    block:`<rect x="28" y="${t-28}" width="44" height="20" rx="2" fill="url(#m${u})"/><rect x="28" y="${t-28}" width="44" height="3" fill="#fff" opacity=".45"/>`
+  };
+  return `<svg viewBox="0 -12 100 152" aria-hidden="true"><defs>
+    <linearGradient id="l${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
+    <linearGradient id="m${u}" x1="0" x2="1"><stop offset="0" stop-color="#7a561a"/><stop offset=".3" stop-color="#f6dc96"/><stop offset=".55" stop-color="#b8862f"/><stop offset=".8" stop-color="#f3d58f"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
+    <clipPath id="c${u}"><path d="${S.d}"/></clipPath></defs>
+    <ellipse cx="50" cy="131" rx="38" ry="4" fill="#000" opacity=".14"/>
+    <rect x="43" y="${t-9}" width="14" height="10" fill="url(#m${u})"/>
+    ${caps[S.cap]}
+    <path d="${S.d}" fill="${a}" opacity=".35"/>
+    <g clip-path="url(#c${u})">
+      <rect x="0" y="${lvl}" width="100" height="140" fill="url(#l${u})"/>
+      <rect x="0" y="${lvl}" width="100" height="2" fill="#fff" opacity=".45"/>
+      <rect x="0" y="118" width="100" height="12" fill="#fff" opacity=".22"/>
+      <rect x="0" y="0" width="100" height="140" fill="none" stroke="#fff" stroke-width="6" opacity=".25"/>
+      <path d="M22 ${t+8}Q20 ${mid} 24 120" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/>
+      <path d="M76 ${t+14}V112" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+    </g>
+    <path d="${S.d}" fill="none" stroke="${b}" stroke-opacity=".55" stroke-width="1.2"/>
+    <rect x="34" y="${mid-6}" width="32" height="14" rx="2" fill="#fffaf3" fill-opacity=".85" stroke="#c9973f" stroke-width="1"/>
+    <rect x="40" y="${mid-1}" width="20" height="1.5" fill="#c9973f"/><rect x="44" y="${mid+3}" width="12" height="1" fill="#c9973f" opacity=".7"/>
+  </svg>`;
 }
 
 function renderFilters(){
